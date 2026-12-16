@@ -178,11 +178,11 @@ function durl(b){return new Promise(function(r){var f=new FileReader();f.onload=
 async function gw(p,o,st,k){
   var c=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)c.push({type:"image_url",image_url:{url:await durl(o.images[i])}});
   c.push({type:"text",text:p});
-  var r=await F("https://ai-gateway.vercel.sh/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+k},body:JSON.stringify({model:mname()||"anthropic/claude-sonnet-5",max_tokens:8000,stream:!!st,messages:[{role:"user",content:c}]})});
+  var r=await F(k?"https://ai-gateway.vercel.sh/v1/chat/completions":"/api/chat",{method:"POST",headers:k?{"content-type":"application/json","authorization":"Bearer "+k}:{"content-type":"application/json"},body:JSON.stringify({model:mname()||"anthropic/claude-sonnet-5",max_tokens:8000,stream:!!st,messages:[{role:"user",content:c}]})});
   if(r.status===429)throw err("rate_limited");if(r.status===401)throw err("not_granted");if(r.status===403)throw err("forbidden");
   if(!r.ok)throw err("failed");return r}
 async function call(p,o,st){
-  var k=key();if(!k)throw err("not_granted");
+  var k=key();if(!k)return gw(p,o,st,"");
   if(k.indexOf("vck_")===0)return gw(p,o,st,k);
   var c=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)c.push({type:"image",source:{type:"base64",media_type:o.images[i].type||"image/jpeg",data:await b64(o.images[i])}});
   c.push({type:"text",text:p});
