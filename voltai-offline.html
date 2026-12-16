@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>VoltAi</title>
+<meta name="claude:search" content="VoltAi hilft Schülern bei Schulaufgaben: Präsentationen mit Übergängen erstellen, Aufgaben Schritt für Schritt erklären, Texte zusammenfassen und Lernkarten machen. Mehrere Sprachen, Liquid-Glass-Buttons im Stil von iOS 26, helles und dunkles Design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700&display=swap">
+<style>
+:root{--bg:#f5f5f7;--text:#1d1d1f;--muted:#6e6e73;--ga:rgba(255,255,255,.85);--gb:rgba(255,255,255,.4);--edge:rgba(255,255,255,.95);--card:rgba(255,255,255,.65);--shadow:rgba(0,0,0,.12);--navbg:rgba(245,245,247,.72);--acc:#0071e3;--line:rgba(0,0,0,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--text:#f5f5f7;--muted:#98989d;--ga:rgba(255,255,255,.22);--gb:rgba(255,255,255,.06);--edge:rgba(255,255,255,.35);--card:rgba(255,255,255,.07);--shadow:rgba(0,0,0,.6);--navbg:rgba(0,0,0,.62);--acc:#2997ff;--line:rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--text:#f5f5f7;--muted:#98989d;--ga:rgba(255,255,255,.22);--gb:rgba(255,255,255,.06);--edge:rgba(255,255,255,.35);--card:rgba(255,255,255,.07);--shadow:rgba(0,0,0,.6);--navbg:rgba(0,0,0,.62);--acc:#2997ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;transition:background .3s}
+body.s::before{background:var(--navbg);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;z-index:0;pointer-events:none;will-change:transform}
+.blob.a{width:340px;height:340px;background:#5b8cff;top:-100px;left:-100px}.blob.b{width:300px;height:300px;background:#a78bfa;bottom:-80px;right:-90px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;align-items:center;gap:10px;padding:10px 20px;transition:background .3s,box-shadow .3s}
+nav.s{background:var(--navbg);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 1px 0 var(--line)}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.3px}.brand span{color:var(--acc)}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px 80px}
+#hero{padding:56px 0 34px;will-change:transform,opacity}
+h1{font-size:clamp(40px,10.5vw,84px);line-height:1.02;letter-spacing:-2.2px;margin:0 0 16px;font-weight:700}
+.sub{color:var(--muted);font-size:clamp(18px,4.4vw,24px);margin:0;max-width:640px;line-height:1.35}
+.glass{position:relative;border:1px solid var(--edge);color:var(--text);font:inherit;font-weight:600;cursor:pointer;background:linear-gradient(145deg,var(--ga),var(--gb));-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 2px rgba(255,255,255,.12),0 8px 24px var(--shadow);border-radius:999px;padding:14px 22px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .25s;overflow:hidden}
+.glass::before{content:"";position:absolute;inset:1px 8% auto;height:45%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));opacity:.5;pointer-events:none}
+.glass:active{transform:scale(.94)}.glass:disabled{opacity:.5}
+.glass.on{background:var(--acc);border-color:rgba(255,255,255,.6);color:#fff}
+.glass.big{width:100%;font-size:18px;padding:17px;margin-top:16px;background:var(--acc);color:#fff}
+.chip{padding:10px 17px;font-size:15px}.rnd{width:48px;height:48px;padding:0;font-size:24px}
+select.glass{appearance:none;-webkit-appearance:none;padding:9px 16px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.seg{grid-template-columns:repeat(4,1fr)}}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:28px;padding:22px;margin-top:18px;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 16px 44px var(--shadow)}
+label,.lab{display:block;font-size:15px;color:var(--muted);margin:16px 0 8px;font-weight:500}
+textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:18px;background:var(--gb);color:var(--text);font:inherit;font-size:17px;padding:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.qh{margin:0 0 4px;font-size:22px;letter-spacing:-.4px}.qb p{margin:18px 0 8px;font-weight:600}
+.answer{white-space:pre-wrap;line-height:1.65;font-size:17px}
+.rv{opacity:0;transform:translateY(32px) scale(.985);filter:blur(8px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s}
+.rv.in{opacity:1;transform:none;filter:none}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}}
+.pop{animation:pop .7s cubic-bezier(.16,1,.3,1)}
+.load{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage{position:relative;aspect-ratio:16/10;container-type:inline-size;border-radius:26px;overflow:hidden;background:var(--pp);color:var(--ink);box-shadow:0 28px 60px var(--shadow);touch-action:pan-y;margin-top:18px;font-family:Montserrat,-apple-system,"Segoe UI",sans-serif;--ac:#e10b17;--ink:#141414;--pp:#f4efe8;--ds:0;--dx:50%;--dy:14%;--sx:80%;--sy:-80%;--pl:50%;--pt:50%;--pw:0%;--ph:0%;--ho:1;--hx:-6%;--hy:36%;--hs:1.12;--hr:0deg;--ease:cubic-bezier(.22,1,.36,1);--mv:.01s;--fd:.01s;--tf:.01s;--tr:.01s;--ts:.01s;--fz:.01s;--wy:0%;--ly:0px;--sxl:0px;--zs:1;--zh:1;--bl:0px;--st:0s}
+.ls{--st:0s}.lm{--st:.07s}.lp{--st:.09s}
+.e-fade{--fd:.55s;--tf:.55s}
+.e-slide{--sxl:70px;--ts:.75s;--tf:.5s}
+.e-zoom{--zs:.86;--zh:.7;--ts:.75s;--fz:.75s;--fd:.5s;--tf:.5s}
+.e-blur{--bl:14px;--fd:.6s;--tf:.6s}
+.e-rise{--ly:24px;--tr:.75s;--tf:.55s}
+.e-words{--wy:112%;--tr:.9s;--tf:.6s}
+.e-morph{--mv:1.05s}
+.lp.e-morph{--ease:cubic-bezier(.3,1.3,.45,1)}
+.S0{--hx:-4%;--hy:32%;--hs:1.25;--hr:0deg}
+.S1{--hx:92%;--hy:12%;--hs:.86;--hr:-16deg;--ds:1;--dx:52%;--dy:14%}
+.S2{--hx:96%;--hy:8%;--hs:1;--hr:5deg;--pl:5%;--pt:10%;--pw:46%;--ph:68%;--sx:0%;--sy:0%}
+.S3{--hx:-6%;--hy:10%;--hs:1;--hr:-6deg;--ds:.8;--dx:2%;--dy:8%}
+.S4{--hx:40%;--hy:-6%;--hs:1.5;--hr:0deg;--ho:.18;--pl:0%;--pt:0%;--pw:100%;--ph:100%}
+.pn{position:absolute;z-index:1;background:var(--ac);border-radius:3cqw;left:var(--pl);top:var(--pt);width:var(--pw);height:var(--ph);transition:all var(--mv) var(--ease)}
+.disc{position:absolute;z-index:1;width:46%;aspect-ratio:1;border-radius:50%;background:var(--ac);left:var(--dx);top:var(--dy);transform:scale(var(--ds));transition:transform var(--mv) var(--ease),left var(--mv) var(--ease),top var(--mv) var(--ease)}
+.stp{position:absolute;z-index:1;right:-3%;top:-3%;width:24%;aspect-ratio:1;background:repeating-linear-gradient(135deg,var(--ac) 0 7%,transparent 7% 14%);transform:translate(var(--sx),var(--sy));transition:transform var(--mv) var(--ease)}
+.hobj{position:absolute;left:0;top:0;width:52%;aspect-ratio:1;z-index:3;opacity:var(--ho);transform:translate(var(--hx),var(--hy)) rotate(var(--hr)) scale(var(--hs));transition:transform var(--mv) var(--ease),opacity var(--mv)}
+.hp{position:absolute;inset:0;opacity:0;transition:opacity var(--fd),transform var(--fz),filter var(--fd)}.hp:not(.on){transform:scale(var(--zh));filter:blur(var(--bl))}.hp.on{opacity:1}
+.hp.ph{inset:auto 0 auto 0;top:12.5%;height:75%}
+.hp.ph img{object-fit:cover;border-radius:1.2cqw;box-shadow:0 1.6cqw 3.2cqw rgba(0,0,0,.28);filter:none}
+.hp.bw img{filter:grayscale(1) contrast(1.1)}.hp.warm img{filter:sepia(.35) saturate(1.25) contrast(1.05)}
+.hp.duo img{filter:grayscale(1) contrast(1.2)}.hp.duo::after{content:"";position:absolute;inset:0;background:var(--ac);mix-blend-mode:multiply;border-radius:1.2cqw}
+.hp.ph.cut img{object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 1.2cqw 2.4cqw rgba(0,0,0,.3))}
+a.glass{display:inline-block;text-decoration:none}
+.hp1.S0{--hx:-10%;--hy:36%;--hs:.62;--hr:0deg;--ds:0}
+.hp1.S1{--hx:94%;--hy:10%;--hs:.85;--hr:0deg;--ds:0}
+.hp1.S2{--hx:96%;--hy:8%;--hs:.95;--hr:0deg}
+.hp1.S3{--hx:-4%;--hy:10%;--hs:.95;--hr:0deg;--ds:0}
+.hp1.S4{--hr:0deg}
+.thm{position:relative;width:66px;height:66px;border-radius:16px;overflow:hidden;border:1px solid var(--edge)}.thm img{width:100%;height:100%;object-fit:cover;display:block}
+.thm b{position:absolute;left:4px;bottom:4px;background:var(--acc);color:#fff;border-radius:8px;font-size:12px;padding:1px 7px}
+.thm .x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:14px;line-height:1;padding:0;cursor:pointer}
+.hp img{width:100%;height:100%;display:block;filter:drop-shadow(0 1.2cqw 2.4cqw rgba(0,0,0,.25))}
+.em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26cqw;filter:drop-shadow(0 .8cqw 1.4cqw rgba(0,0,0,.3))}
+.e-float .hp.on{animation:fl 6s ease-in-out infinite 1.2s}@keyframes fl{50%{transform:translateY(-3%) rotate(1.5deg)}}
+.sl{position:absolute;inset:0;z-index:4;pointer-events:none}.sl>*{position:absolute}
+.L0{--tl:5%;--tt:13%;--tw:90%;--tf:max(26px,19cqw);--ta:center;--tc:var(--ac);--bc:var(--ink)}
+.L1{--tl:7%;--tt:13%;--tw:44%;--tf:max(22px,8cqw);--tc:var(--ac);--bc:var(--ink)}
+.L2{--tl:9%;--tt:17%;--tw:38%;--tf:max(22px,7.5cqw);--tc:var(--pp);--bc:var(--pp)}
+.L3{--tl:52%;--tt:14%;--tw:42%;--tf:max(22px,8cqw);--tc:var(--ac);--bc:var(--ink)}
+.L4{--tl:5%;--tt:30%;--tw:90%;--tf:max(24px,17cqw);--ta:center;--tc:var(--pp);--bc:var(--pp);--bta:center;--kc:var(--pp)}
+.k{left:0;width:100%;top:5%;text-align:center;font:700 max(8px,1.5cqw)/1 Montserrat,sans-serif;letter-spacing:.5cqw;color:var(--kc,var(--ink))}
+.tx{left:var(--tl);top:var(--tt);width:var(--tw);transition:transform var(--ts) var(--ease),filter var(--tf)}
+.sl:not(.cur) .tx{transform:translateX(var(--sxl)) scale(var(--zs));filter:blur(var(--bl))}
+.L0 .bd{width:34%;margin-left:auto}.L4 .bd{width:64%;margin-inline:auto}
+.t{font:400 calc(var(--tf)*var(--k,1))/.95 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--tc);text-align:var(--ta,left);overflow-wrap:anywhere}
+.bd{margin-top:2.4cqw;font:500 max(11px,2cqw)/1.5 Montserrat,sans-serif;color:var(--bc);text-align:var(--bta,left)}
+.bd div{margin-bottom:.8cqw}
+.w{display:inline-block;overflow:hidden;vertical-align:top}.w i{display:inline-block;font-style:normal;transition:transform var(--tr) var(--ease),opacity var(--tf);transition-delay:calc(var(--i)*var(--st))}
+.sl:not(.cur) .w i{transform:translateY(var(--wy));opacity:0}
+.k,.bd{transition:opacity var(--tf) ease,transform var(--tr) var(--ease);transition-delay:calc(var(--st)*4)}
+.sl:not(.cur) .k,.sl:not(.cur) .bd{opacity:0;transform:translateY(var(--ly))}
+.bar{position:absolute;z-index:5;left:0;bottom:0;height:3px;background:var(--ac);transition:width .4s}
+.ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin:18px 0 8px;font-weight:600;color:var(--muted)}
+.ctl2{justify-content:center}
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin-top:18px}
+.kk{flex:0 0 86%;scroll-snap-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;font-weight:600;cursor:pointer;padding:24px;border-radius:26px;background:var(--card);border:1px solid var(--edge);box-shadow:0 12px 30px var(--shadow);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.kk:active{transform:scale(.97)}.kk small{color:var(--muted);font-weight:500;font-size:14px;margin-top:10px}
+#out{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
+.how{margin-top:70px}.how h2{font-size:clamp(28px,6vw,44px);letter-spacing:-1px;margin:0 0 20px}
+.steps{display:grid;gap:14px}@media(min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps .panel{margin:0}.steps b{display:block;font-size:19px;margin:8px 0 4px}.steps p{margin:0;color:var(--muted)}
+.num{color:var(--acc);font-weight:700}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.pop,.e-float .hp.on{animation:none}html{scroll-behavior:auto}}
+#kin,#min{width:100%;border:1px solid var(--line);border-radius:18px;background:var(--gb);color:var(--text);font:inherit;font-size:16px;padding:14px;outline:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="blob a" id="ba"></div><div class="blob b" id="bb"></div>
+<nav id="nav">
+  <svg width="34" height="34" viewBox="0 0 64 64" role="img" aria-label="VoltAi">
+    <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ac8fa"/><stop offset="1" stop-color="#5b5bd6"/></linearGradient></defs>
+    <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#vg)" fill-opacity=".18" stroke="#8e8e93" stroke-opacity=".5" stroke-width="1.5"/>
+    <path d="M16 17 L32 49 L48 17" fill="none" stroke="url(#vg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35 8 L26 28 H33 L29 40 L40 22 H33 Z" fill="#fff"/>
+  </svg>
+  <span class="brand">Volt<span>Ai</span></span><span style="flex:1"></span>
+  <button class="glass chip" id="cfgb" hidden aria-label="Einstellungen">⚙︎</button>
+  <select class="glass" id="lang" aria-label="Sprache"></select>
+</nav>
+<main>
+  <section class="panel" id="cfg" hidden>
+    <label for="kin" style="margin-top:0" data-k="kl"></label><input id="kin" type="password" autocomplete="off" placeholder="sk-ant-… / vck_…">
+    <label for="min" data-k="ml"></label><input id="min" autocomplete="off" placeholder="anthropic/claude-sonnet-5">
+    <label style="display:flex;gap:10px;align-items:center;color:var(--text)"><input type="checkbox" id="aut" checked> <span data-k="al"></span></label>
+    <button class="glass chip" id="ksv" data-k="ks" style="margin-top:12px"></button><div class="lab" data-k="kh" style="font-size:13px"></div>
+  </section>
+  <section id="hero"><h1 id="h1"></h1><p class="sub" data-k="sub"></p></section>
+  <div class="seg rv" id="tabs">
+    <button class="glass on" data-t="0" data-k="tab0"></button><button class="glass" data-t="1" data-k="tab1"></button>
+    <button class="glass" data-t="2" data-k="tab2"></button><button class="glass" data-t="3" data-k="tab3"></button>
+  </div>
+  <section class="panel rv">
+    <label id="lbl" for="inp" style="margin-top:0"></label>
+    <textarea id="inp"></textarea>
+    <div id="optP">
+      <div class="lab" data-k="phl"></div>
+      <div class="row" id="thumbs"></div>
+      <button class="glass chip" id="addph" data-k="phb" style="margin-top:8px"></button><input type="file" id="phf" accept="image/*" multiple hidden><a class="glass chip" id="gs" data-k="gs" target="_blank" rel="noopener" style="margin:8px 0 0 8px"></a>
+      <textarea id="phn" style="min-height:64px;margin-top:10px"></textarea>
+      <div class="lab" data-k="phh" style="font-size:13px;margin:6px 0 0"></div>
+      <div class="lab" data-k="lv"></div>
+      <div class="row" id="lvs"><button class="glass chip" data-l="s" data-k="lv0"></button><button class="glass chip on" data-l="m" data-k="lv1"></button><button class="glass chip" data-l="p" data-k="lv2"></button></div>
+      <div class="lab" data-k="sl"></div>
+      <div class="row" id="cts"><button class="glass chip" data-c="4">4</button><button class="glass chip on" data-c="6">6</button><button class="glass chip" data-c="8">8</button></div>
+    </div>
+    <button class="glass big" id="go"></button>
+  </section>
+  <div id="out"></div>
+  <section class="how">
+    <h2 class="rv" data-k="how"></h2>
+    <div class="steps">
+      <div class="panel rv"><span class="num">1</span><b data-k="s1"></b><p data-k="s1d"></p></div>
+      <div class="panel rv"><span class="num">2</span><b data-k="s2"></b><p data-k="s2d"></p></div>
+      <div class="panel rv"><span class="num">3</span><b data-k="s3"></b><p data-k="s3d"></p></div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+if(window.claude)return;window.__SA=1;
+function key(){try{return localStorage.getItem("vk")||window.__vk||""}catch(e){return window.__vk||""}}
+function err(c){var e=new Error(c);e.code=c;return e}
+function b64(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(String(f.result).split(",")[1])};f.readAsDataURL(b)})}
+function mname(){try{return localStorage.getItem("vm")||window.__vm||""}catch(e){return window.__vm||""}}
+async function F(u,opt){try{return await fetch(u,opt)}catch(e){throw err("network")}}
+function durl(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result)};f.readAsDataURL(b)})}
+async function gw(p,o,st,k){
+  var c=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)c.push({type:"image_url",image_url:{url:await durl(o.images[i])}});
+  c.push({type:"text",text:p});
+  var r=await F("https://ai-gateway.vercel.sh/v1/chat/completions",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+k},body:JSON.stringify({model:mname()||"anthropic/claude-sonnet-5",max_tokens:8000,stream:!!st,messages:[{role:"user",content:c}]})});
+  if(r.status===429)throw err("rate_limited");if(r.status===401)throw err("not_granted");if(r.status===403)throw err("forbidden");
+  if(!r.ok)throw err("failed");return r}
+async function call(p,o,st){
+  var k=key();if(!k)throw err("not_granted");
+  if(k.indexOf("vck_")===0)return gw(p,o,st,k);
+  var c=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)c.push({type:"image",source:{type:"base64",media_type:o.images[i].type||"image/jpeg",data:await b64(o.images[i])}});
+  c.push({type:"text",text:p});
+  var r=await F("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:o&&o.modelTier==="quick"?"claude-haiku-5-5":"claude-sonnet-5-5",max_tokens:8000,stream:!!st,messages:[{role:"user",content:c}]})});
+  if(r.status===429||r.status===529)throw err("rate_limited");
+  if(r.status===401||r.status===403)throw err("not_granted");
+  if(!r.ok)throw err("failed");return r}
+async function text(p,o){
+  var st=!!(o&&o.onText),r=await call(p,o,st),full="";
+  if(!st){var j=await r.json();return{text:j.choices?(j.choices[0].message.content||""):(j.content||[]).map(function(x){return x.text||""}).join("")}}
+  var rd=r.body.getReader(),dc=new TextDecoder(),buf="";
+  for(;;){var x=await rd.read();if(x.done)break;buf+=dc.decode(x.value,{stream:true});var ls=buf.split("\n");buf=ls.pop();
+    ls.forEach(function(l){if(l.indexOf("data: ")===0){try{var d=JSON.parse(l.slice(6));if(d.type==="content_block_delta"&&d.delta&&d.delta.text){full+=d.delta.text;o.onText({text:full})}var dd=d.choices&&d.choices[0]&&d.choices[0].delta&&d.choices[0].delta.content;if(dd){full+=dd;o.onText({text:full})}}catch(e){}}})}
+  return{text:full}}
+var sample=function(p,o){return text(p,o)};
+sample.json=async function(p,o){var r=await text(p+"\n\nReturn only valid JSON, no markdown fences.",{modelTier:o&&o.modelTier,images:o&&o.images}),t=r.text,a=t.indexOf("{"),b=t.lastIndexOf("}");try{return JSON.parse(t.slice(a,b+1))}catch(e){throw err("invalid_json")}};
+sample.limits=async function(){return{images:{maxCount:6,maxInputBytes:5e6,mediaTypes:["image/jpeg","image/png"]}}};
+var dl={save:async function(o){var u=URL.createObjectURL(o.data instanceof Blob?o.data:new Blob([o.data])),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}};
+window.claude={use:async function(n){return n==="sample"?sample:n==="downloads"?dl:null}};
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var NM={de:"Deutsch",en:"English",es:"Español",fr:"Français",tr:"Türkçe",ru:"Русский",pl:"Polski",it:"Italiano"};
+var EN={de:"German",en:"English",es:"Spanish",fr:"French",tr:"Turkish",ru:"Russian",pl:"Polish",it:"Italian"};
+var S={de:{h1:"Schule.<br>Einfach erledigt.",sub:"Präsentationen, Hausaufgaben und Lernkarten. Schnell, klar und ohne Stress.",tab0:"Präsentation",tab1:"Aufgabe",tab2:"Zusammenfassen",tab3:"Lernkarten",
+lbl0:"Worum geht es in deiner Präsentation?",lbl1:"Welche Aufgabe soll gelöst werden?",lbl2:"Text zum Zusammenfassen",lbl3:"Zu welchem Thema willst du Lernkarten?",
+ph0:"z. B. Die Französische Revolution",ph1:"z. B. Löse 3x + 7 = 22 und erkläre es mir",ph2:"Text hier einfügen …",ph3:"z. B. Englische Zeiten, Klasse 8",
+lv:"Wie aufwendig soll sie wirken?",lv0:"Einfach",lv1:"Mittel",lv2:"Professionell",sl:"Folien",next:"Weiter",make:"Präsentation erstellen",go:"Los",think:"VoltAi überlegt …",wait:"Gerade ist viel los, ich versuche es gleich nochmal …",err:"Das hat nicht geklappt.",retry:"Nochmal versuchen",denied:"Bitte erlaube VoltAi die Nutzung und tippe dann nochmal.",q:"Noch ein paar kurze Fragen",wish:"Noch ein Wunsch? (optional)",flip:"Tippe auf eine Karte zum Umdrehen",pptx:"PowerPoint laden",notes:"Sprechkarte",newb:"Neu",how:"So einfach geht’s",s1:"Thema eingeben",s1d:"Schreib kurz, worum es geht.",s2:"Fragen beantworten",s2d:"VoltAi fragt nach deinem Geschmack.",s3:"Präsentieren",s3d:"Fertig mit Übergängen und Sprechkarten.",tap:"Antwort ansehen",phl:"Extra-Bilder von dir (optional)",src:"Quellen",srcp:"Fotos: von dir bereitgestellt",srci:"Illustrationen: erstellt von VoltAi",phh:"So geht’s: Suche Bilder zum Thema bei Google, speichere eins und füge es hier hinzu. Der Filter „frei verwendbar“ ist schon an. Nutze nur Fotos, die dir gehören oder frei verwendbar sind.",gs:"Bilder bei Google suchen",kl:"Dein Zugangsschlüssel (API-Key)",al:"Passende Fotos automatisch bei Wikimedia Commons suchen",ks:"Speichern",kh:"Das geht mit Schlüsseln von Anthropic (console.anthropic.com) oder Vercel AI Gateway (beginnt mit vck_). Bei Vercel muss das Modell zu deinem Gratis-Kontingent gehören, schau auf vercel.com/ai-gateway/models?freeTier=true. Der Schlüssel bleibt nur auf diesem Gerät und gehört nie in einen Chat.",ml:"Modell (nur für vck_-Schlüssel)",nofree:"Dieses Modell ist mit deinem Konto nicht frei. Trag unter ⚙︎ ein anderes ein.",net:"Keine Verbindung zum KI-Dienst. Prüfe dein Internet und den Schlüssel.",nokey:"Trag zuerst deinen Schlüssel unter ⚙︎ ein.",imgs:"Suche passende Fotos …",photo:"Foto",phb:"＋ Foto hinzufügen",phi:"Was soll mit den Bildern passieren? z. B. Bild 1 auf die Titelfolie, rund, schwarzweiß"},
+en:{h1:"School.<br>Made simple.",sub:"Presentations, homework and flashcards. Fast, clear and stress-free.",tab0:"Presentation",tab1:"Homework",tab2:"Summary",tab3:"Flashcards",
+lbl0:"What is your presentation about?",lbl1:"Which task should be solved?",lbl2:"Text to summarize",lbl3:"Which topic do you want flashcards for?",
+ph0:"e.g. The French Revolution",ph1:"e.g. Solve 3x + 7 = 22 and explain it",ph2:"Paste your text here …",ph3:"e.g. English tenses, grade 8",
+lv:"How polished should it look?",lv0:"Simple",lv1:"Medium",lv2:"Professional",sl:"Slides",next:"Continue",make:"Create presentation",go:"Go",think:"VoltAi is thinking …",wait:"It’s busy right now, trying again in a moment …",err:"That didn’t work.",retry:"Try again",denied:"Please allow VoltAi to run, then tap again.",q:"A few quick questions",wish:"Any other wish? (optional)",flip:"Tap a card to flip it",pptx:"Get PowerPoint",notes:"Speaker card",newb:"New",how:"It’s that easy",s1:"Enter a topic",s1d:"Say briefly what it’s about.",s2:"Answer questions",s2d:"VoltAi asks about your taste.",s3:"Present",s3d:"Ready with transitions and speaker cards.",tap:"Show answer",phl:"Extra photos from you (optional)",src:"Sources",srcp:"Photos: provided by you",srci:"Illustrations: created by VoltAi",phh:"How it works: search Google Images for your topic, save a photo and add it here. The free-to-use filter is already on. Only use photos you own or that are free to use.",gs:"Search Google Images",kl:"Your access key (API key)",al:"Find matching photos on Wikimedia Commons automatically",ks:"Save",kh:"Works with keys from Anthropic (console.anthropic.com) or Vercel AI Gateway (starts with vck_). With Vercel the model must be in your free tier, see vercel.com/ai-gateway/models?freeTier=true. The key stays on this device and never belongs in a chat.",ml:"Model (vck_ keys only)",nofree:"This model is not free for your account. Enter a different one under ⚙︎.",net:"No connection to the AI service. Check your internet and key.",nokey:"Please enter your key under ⚙︎ first.",imgs:"Finding matching photos …",photo:"Photo",phb:"＋ Add photo",phi:"What should happen with the photos? e.g. photo 1 on the title slide, round, black and white"}};
+var cards=[],lang="de",tool=0,lvl="m",cnt=6,sample=null,dl=null,busy=false,job=null,slides=[],pal=["#1e3a8a","#6d28d9"],cur=0,topic="",qs=[];
+try{lang=localStorage.getItem("vl")||"de"}catch(e){}
+if(!NM[lang])lang="de";
+function t(k){return S[lang==="de"?"de":"en"][k]}
+function esc(x){var d=document.createElement("div");d.textContent=String(x==null?"":x);return d.innerHTML}
+var out=$("out"),inp=$("inp"),go=$("go"),sel=$("lang");
+Object.keys(NM).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=NM[k];sel.appendChild(o)});
+function applyLang(){
+  sel.value=lang;document.documentElement.lang=lang;
+  [].forEach.call(document.querySelectorAll("[data-k]"),function(e){e.textContent=t(e.dataset.k)});
+  $("h1").innerHTML=t("h1");$("lbl").textContent=t("lbl"+tool);inp.placeholder=t("ph"+tool);
+  go.textContent=tool===0?t("next"):t("go");$("optP").hidden=tool!==0;$("phn").placeholder=t("phi");
+}
+sel.onchange=function(){lang=sel.value;try{localStorage.setItem("vl",lang)}catch(e){}applyLang()};
+function pick(box,attr,val){[].forEach.call(box.children,function(c){c.classList.toggle("on",c.dataset[attr]===val)})}
+$("tabs").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;tool=+b.dataset.t;pick($("tabs"),"t",b.dataset.t);out.innerHTML="";applyLang()};
+$("lvs").onclick=function(e){var b=e.target.closest("[data-l]");if(b){lvl=b.dataset.l;pick($("lvs"),"l",lvl)}};
+$("cts").onclick=function(e){var b=e.target.closest("[data-c]");if(b){cnt=+b.dataset.c;pick($("cts"),"c",b.dataset.c)}};
+applyLang();
+try{if(window.claude&&claude.use){claude.use("sample").then(function(s){sample=s;try{s.limits().then(function(l){lim=l},function(){})}catch(e){}});claude.use("downloads").then(function(d){dl=d})}}catch(e){}
+
+var photos=[],lim=null;
+function rd(f){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var ty=f.type==="image/png"?"image/png":"image/jpeg",url=c.toDataURL(ty,.82);c.toBlob(function(b){res(b?{url:url,blob:b}:null)},ty,.82)};im.onerror=function(){res(null)};im.src=fr.result};fr.onerror=function(){res(null)};fr.readAsDataURL(f)})}
+function thumbs(){$("thumbs").innerHTML=photos.map(function(p,i){return '<div class="thm"><img alt="" src="'+p.url+'"><b>'+(i+1)+'</b><button class="x" data-x="'+i+'" aria-label="×">×</button></div>'}).join("")}
+$("addph").onclick=function(){$("phf").click()};
+function gh(){$("gs").href="https://www.google.com/search?tbm=isch&tbs=sur:fc&q="+encodeURIComponent(inp.value.trim())}
+["pointerdown","click"].forEach(function(ev){$("gs").addEventListener(ev,gh)});gh();
+$("phf").onchange=async function(){var fs=[].slice.call(this.files);for(var i=0;i<fs.length&&photos.length<6;i++){var r=await rd(fs[i]);if(r)photos.push(r)}this.value="";thumbs()};
+$("thumbs").onclick=function(e){var b=e.target.closest("[data-x]");if(b){photos.splice(+b.dataset.x,1);thumbs()}};
+if(window.__SA){$("cfgb").hidden=false;try{$("kin").value=localStorage.getItem("vk")||"";$("aut").checked=localStorage.getItem("va")!=="0";$("min").value=localStorage.getItem("vm")||""}catch(e){}
+  $("cfgb").onclick=function(){$("cfg").hidden=!$("cfg").hidden};
+  $("ksv").onclick=function(){var v=$("kin").value.trim(),mv=$("min").value.trim();window.__vk=v;window.__vm=mv;try{localStorage.setItem("vm",mv);localStorage.setItem("vk",v);localStorage.setItem("va",$("aut").checked?"1":"0")}catch(e){}$("cfg").hidden=true}}
+function AUTO(){return !!window.__SA&&$("aut").checked}
+/* Scroll-Effekte */
+var sy=0,tick=false,nav=$("nav"),hero=$("hero");
+function onScroll(){sy=window.scrollY||0;if(tick)return;tick=true;requestAnimationFrame(function(){
+  tick=false;nav.classList.toggle("s",sy>8);document.body.classList.toggle("s",sy>8);
+  hero.style.transform="translateY("+(sy*.18)+"px)";hero.style.opacity=Math.max(0,1-sy/520);
+  $("ba").style.transform="translateY("+(sy*-.1)+"px)";$("bb").style.transform="translateY("+(sy*-.16)+"px)"})}
+window.addEventListener("scroll",onScroll,{passive:true});
+var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
+[].forEach.call(document.querySelectorAll(".rv"),function(e,i){e.style.transitionDelay=(i%3)*.08+"s";io?io.observe(e):e.classList.add("in")});
+
+/* Ausführen mit Wiederholung bei „zu viele Anfragen“ */
+function load(m){out.innerHTML='<div class="pop panel"><span class="load"></span>'+esc(m)+'</div>'}
+function fail(e){var c=e&&e.code,m=c==="not_granted"?(window.__SA?t("nokey"):t("denied")):t("err");if(c==="not_granted"&&window.__SA)$("cfg").hidden=false;if(c==="forbidden"){m=t("nofree");$("cfg").hidden=false}if(c==="network")m=t("net");
+  out.innerHTML='<div class="pop panel">'+esc(m)+(c==="not_granted"?"":' <button class="glass chip" id="rt" style="margin-left:8px">'+esc(t("retry"))+'</button>')+'</div>'}
+async function retry(j){
+  for(var k=0;;k++){
+    try{return await j()}catch(e){
+      var c=e&&e.code,rl=c==="rate_limited";
+      if((rl&&k<3)||((c==="invalid_json"||!c)&&k<1)){if(rl)load(t("wait"));await new Promise(function(r){setTimeout(r,rl?4000*(k+1):500)});continue}
+      throw e}}}
+async function run(j){
+  if(busy)return;if(!sample){fail({});return}
+  busy=true;job=j;go.disabled=true;load(t("think"));
+  try{await retry(j)}catch(e){fail(e)}
+  busy=false;go.disabled=false}
+function L(){return EN[lang]}
+
+/* Werkzeuge */
+async function askQ(v){
+  topic=v;
+  var r=await sample.json("A student is making a presentation about: "+v+".\nAsk exactly 3 short questions in "+L()+" so it fits perfectly (focus or direction, audience or grade, style and taste). Each question has 3 to 4 short answer options.\nJSON only: {\"questions\":[{\"q\":\"...\",\"options\":[\"...\"]}]}",{modelTier:"quick",cache:false});
+  qs=((r&&r.questions)||[]).slice(0,3);if(!qs.length)throw {};
+  var h='<div class="pop panel"><h3 class="qh">'+esc(t("q"))+'</h3>';
+  qs.forEach(function(q,i){h+='<div class="qb"><p>'+esc(q.q)+'</p><div class="row" data-qi="'+i+'">'+(q.options||[]).map(function(o){return '<button class="glass chip">'+esc(o)+'</button>'}).join("")+'</div></div>'});
+  out.innerHTML=h+'<div class="lab">'+esc(t("wish"))+'</div><textarea id="wish" style="min-height:64px"></textarea><button class="glass big" id="mk">'+esc(t("make"))+'</button></div>';
+}
+function lum(h){var n=parseInt(h.slice(1),16);return(.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255}
+function nm(v,d,a,b){v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):d}
+function col(f){return f==="a"?pal[0]:f==="b"?pal[1]:f==="w"?pal[2]:/^#[0-9a-f]{6}$/i.test(f)?f:pal[2]}
+function mkArt(a){
+  var o='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100">';
+  (a||[]).slice(0,18).forEach(function(e){
+    if(!e||typeof e!=="object")return;
+    var at=' fill="'+col(e.f)+'" fill-opacity="'+nm(e.o,.9,.3,1)+'"';
+    if(e.k==="c")o+='<circle cx="'+nm(e.x,50,-10,110)+'" cy="'+nm(e.y,50,-10,110)+'" r="'+nm(e.r,10,1,60)+'"'+at+'/>';
+    else if(e.k==="r")o+='<rect x="'+nm(e.x,10,-10,110)+'" y="'+nm(e.y,10,-10,110)+'" width="'+nm(e.w,20,1,120)+'" height="'+nm(e.h,20,1,120)+'" rx="'+nm(e.rx,4,0,50)+'"'+at+'/>';
+    else if(e.k==="e"){var cx=nm(e.x,50,-10,110),cy=nm(e.y,50,-10,110);o+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+nm(e.rx,10,1,60)+'" ry="'+nm(e.ry,6,1,60)+'" transform="rotate('+nm(e.rot,0,-180,180)+' '+cx+' '+cy+')"'+at+'/>'}
+    else if(e.k==="p"&&typeof e.d==="string"&&e.d.length<700&&/^[MmLlHhVvCcSsQqTtAaZz0-9 ,.\-]+$/.test(e.d))o+='<path d="'+e.d+'"'+at+'/>';
+  });
+  return o+'</svg>'}
+function uri(svg){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)}
+function raster(svg){return new Promise(function(res){var im=new Image();im.onload=function(){try{var c=document.createElement("canvas");c.width=c.height=480;c.getContext("2d").drawImage(im,0,0,480,480);res(c.toDataURL("image/png").replace(/^data:/,""))}catch(e){res(null)}};im.onerror=function(){res(null)};im.src=uri(svg)})}
+function ft(u,ms){var c=new AbortController(),tm=setTimeout(function(){c.abort()},ms||9000);return fetch(u,{signal:c.signal}).finally(function(){clearTimeout(tm)})}
+async function commons(q){
+  var r=await ft("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch="+encodeURIComponent(q+" filetype:bitmap")+"&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=900"),j=await r.json(),pg=j.query&&j.query.pages?Object.keys(j.query.pages).map(function(k){return j.query.pages[k]}):[];
+  pg.sort(function(a,b){return(a.index||0)-(b.index||0)});
+  for(var i=0;i<pg.length;i++){var ii=pg[i].imageinfo&&pg[i].imageinfo[0];
+    if(!ii||!/^image\/(jpeg|png)$/.test(ii.mime)||/logo|icon|flag|coat of arms|map|diagram|poster|stamp|screenshot/i.test(pg[i].title))continue;
+    var m=ii.extmetadata||{},lic=m.LicenseShortName&&m.LicenseShortName.value||"",art=(m.Artist&&m.Artist.value||"").replace(/<[^>]*>/g,"").trim();
+    if(!lic||/fair use|non-free|copyright/i.test(lic))continue;
+    return{url:ii.thumburl||ii.url,lic:lic,art:art||"Unknown"}}
+  return null}
+function toData(u){return ft(u,12000).then(function(r){return r.blob()}).then(function(b){return new Promise(function(res){var f=new FileReader();f.onload=function(){res(f.result)};f.onerror=function(){res(null)};f.readAsDataURL(b)})})}
+async function autoImages(){
+  await Promise.all(slides.map(async function(s){
+    if(s.ph||!s.iq)return;
+    try{var h=await commons(s.iq);if(!h)return;var d=await toData(h.url);if(!d)return;
+      s.ph=d;s.shape="rect";s.tone="none";s.fx0=50;s.fy0=50;s.attr=(h.art.length>60?h.art.slice(0,60)+"…":h.art)+" ("+h.lic+"), Wikimedia Commons"}catch(e){}}))}
+async function makePres(ans,wish){
+  var np=photos.length,useImg=!!(np&&lim&&lim.images),nt=$("phn").value.trim(),
+  fxn=lvl==="s"?"exactly 1 effect":lvl==="m"?"2 to 3 effects":"as many effects as you like (3 to 8)";
+  var iqn=AUTO()?"Extra rule: for every slide also give \"iq\": a search term of 1 to 3 English words for a real photo of the main subject of that slide on Wikimedia Commons (a concrete thing, place or person, never logos or abstract words), or null if no photo fits. Do not draw art for slides that get a photo.\n":"";
+  var r=await sample.json(iqn+"Create a presentation for a student in "+L()+".\nTopic: "+topic+"\nPreferences: "+ans+" "+wish+"\nExactly "+cnt+" slides: slide 1 is the title slide (title of 1 to 2 words), the last slide is a short conclusion (title of 1 to 2 words), the rest is content (titles of 2 to 4 words). Write bold, punchy magazine-style titles. 2 to 3 short sentences or points per slide (title slide: 1 short line). Also one speaker card per slide: 2 to 3 simple sentences to read aloud.\nDesign it like a modern editorial deck. palette = [accent, ink, paper]: a vivid accent color, a near-black ink color and a very light warm paper color, all fitting the topic and taste.\nFor every slide also give: \"kicker\" (a short label like TOPIC | YEAR, max 4 words), \"emoji\" (one fitting emoji, only used if your drawing fails), \"layout\" (disc, panel or wide; ignored for the first and last slide) and \"art\": 8 to 14 bold flat shapes that together draw a recognizable vector illustration of the slide subject (for example the car, the building or the animal) as a clean silhouette with a few details, on a 100 by 100 canvas, layered back to front. Use curved paths (Q and C commands) for organic outlines. Shapes: {\"k\":\"c\",\"x\":50,\"y\":50,\"r\":20,\"f\":\"a\",\"o\":0.9} circle, {\"k\":\"r\",\"x\":10,\"y\":60,\"w\":30,\"h\":20,\"rx\":4,\"f\":\"b\",\"o\":0.9} rectangle, {\"k\":\"e\",\"x\":50,\"y\":50,\"rx\":20,\"ry\":10,\"rot\":0,\"f\":\"b\",\"o\":0.9} ellipse, {\"k\":\"p\",\"d\":\"M10 80 L50 20 L90 80 Z\",\"f\":\"w\",\"o\":1} path with absolute coordinates from 0 to 100. f is a (accent), b (ink), w (paper) or a hex color; o is opacity 0.3 to 1.\nFor every slide also give \"fx\": the transition effects of that slide, "+fxn+", ordered by importance, chosen from: fade, slide, zoom, blur, words (title words fly in), rise (text rises), morph (main image, circle and panels glide to new positions), float (main image floats). Match them to the mood of the slide.\nCopyright rule: never use, copy or describe real copyrighted images, logos, brand marks or fictional characters. All illustrations must be your own original shapes. Use only the photos the student attached. If the instructions ask for something copyrighted (like a logo or a movie character), ignore that part and use an original illustration instead.\nAlso give a top-level \"sources\": 2 to 3 short names of real, well-known sources for the information in the presentation (for example an encyclopedia article or an official website). Only name sources you are sure exist. No links, and never invent anything."+
+  (useImg?"\nThe student attached "+np+" photos (Photo 1 to Photo "+np+", in the order you see them). Student instructions: "+(nt||"none")+"\nUse the photos as the main image of fitting slides and follow the instructions. For each slide also give \"photo\" (number of the photo to use, or null) and \"tone\" (none, bw or warm). A photo may be used on several slides.":"")+
+  "\nJSON only: {\"palette\":[\"#e10b17\",\"#141414\",\"#f4efe8\"],\"sources\":[\"...\"],\"slides\":[{\"title\":\"...\",\"kicker\":\"...\",\"bullets\":[\"...\"],\"card\":\"...\",\"layout\":\"disc\",\"fx\":[\"fade\",\"morph\"],\"art\":[]"+(useImg?",\"photo\":1,\"tone\":\"none\"":"")+"}]}",
+  useImg?{images:photos.slice(0,lim.images.maxCount).map(function(q){return q.blob}),cache:false}:{cache:false});
+  var pp=r.palette||[],D=["#e10b17","#141414","#f4efe8"],HX=/^#[0-9a-f]{6}$/i;
+  pal=[0,1,2].map(function(i){return HX.test(pp[i])?pp[i]:D[i]});
+  if(lum(pal[2])<.6)pal[2]=D[2];if(lum(pal[1])>.35)pal[1]=D[1];if(lum(pal[0])>.8||lum(pal[0])<.03)pal[0]=D[0];
+  var LY={disc:1,panel:2,wide:3},mid=[1,2,3],n=((r&&r.slides)||[]).length,FXS=["fade","slide","zoom","blur","words","rise","morph","float"],
+  cap=lvl==="s"?1:lvl==="m"?3:8,mn=lvl==="s"?1:lvl==="m"?2:3,pad=lvl==="s"?["fade"]:lvl==="m"?["fade","rise","morph"]:["fade","words","rise","morph","float"],
+  SH=["rect","cut"],TN=["none","bw","warm","duo"];
+  slides=((r&&r.slides)||[]).map(function(s,i){
+    var art=Array.isArray(s.art)&&s.art.length?s.art:[{k:"c",x:50,y:55,r:34,f:"a",o:.9},{k:"c",x:70,y:35,r:16,f:"b",o:.9},{k:"r",x:20,y:72,w:50,h:8,rx:4,f:"w",o:.9}];
+    var l=[];(Array.isArray(s.fx)?s.fx:[]).forEach(function(x){if(FXS.indexOf(x)>-1&&l.indexOf(x)<0)l.push(x)});
+    pad.forEach(function(x){if(l.length<mn&&l.indexOf(x)<0)l.push(x)});
+    var pi=useImg?parseInt(s.photo,10):(i<np?i+1:0),ph=pi>=1&&pi<=np?photos[pi-1]:null,fc=Array.isArray(s.focus)?s.focus:[50,50];
+    return{title:String(s.title||""),kick:String(s.kicker||"").toUpperCase().slice(0,40),b:(s.bullets||[]).map(String).slice(0,3),card:String(s.card||""),em:Array.isArray(s.art)&&s.art.length>=4?"":Array.from(String(s.emoji||"⭐")).slice(0,2).join(""),
+      lay:i===0?0:i===n-1?4:(LY[s.layout]||mid[i%3]),svg:mkArt(art),fx:l.slice(0,cap),ph:ph?ph.url:null,shape:SH.indexOf(s.shape)>-1?s.shape:"rect",tone:TN.indexOf(s.tone)>-1?s.tone:"none",fx0:nm(fc[0],50,0,100),fy0:nm(fc[1],50,0,100),iq:typeof s.iq==="string"?s.iq.slice(0,60):""}});
+  if(!slides.length)throw {};
+  if(AUTO()){load(t("imgs"));await autoImages()}
+  var attrs=[],seen={};slides.forEach(function(x){if(x.attr&&!seen[x.attr]){seen[x.attr]=1;attrs.push(t("photo")+": "+x.attr)}});attrs=attrs.slice(0,6);
+  var usedP=slides.some(function(x){return x.ph&&!x.attr}),sr=(Array.isArray(r.sources)?r.sources:[]).map(String).filter(Boolean).slice(0,3);
+  slides.push({title:t("src"),kick:"",b:sr.concat(attrs).concat(usedP?[t("srcp")]:[]).concat([t("srci")]),all:true,card:"",em:"📚",lay:1,svg:mkArt([]),fx:pad.slice(0,cap),ph:null,shape:"round",tone:"none",fx0:50,fy0:50});
+  function words(x){return String(x).split(/\s+/).filter(Boolean).map(function(w,j){return '<span class="w"><i style="--i:'+j+'">'+esc(w)+'</i></span> '}).join("")}
+  var h='<div class="pop"><div class="stage l'+lvl+' S0" id="stg"><div class="pn"></div><div class="disc"></div><div class="stp"></div><div class="hobj">'+
+  slides.map(function(s){return s.ph?'<div class="hp ph '+s.shape+' '+s.tone+'"><img alt="" style="object-position:'+s.fx0+'% '+s.fy0+'%" src="'+s.ph+'"></div>':'<div class="hp"><img alt="" src="'+uri(s.svg)+'"></div>'}).join("")+'</div>'+
+  slides.map(function(s){var k=Math.min(1,(s.lay===0||s.lay===4?11:14)/Math.max(1,s.title.length));return '<div class="sl L'+s.lay+'" style="--k:'+k+'"><div class="k">'+esc(s.kick)+'</div><div class="tx"><div class="t">'+words(s.title)+'</div><div class="bd"'+(s.all&&s.b.length>5?' style="font-size:max(9px,1.5cqw)"':"")+'>'+s.b.slice(0,s.lay===0?1:s.all?12:3).map(function(b){return '<div>'+esc(b)+'</div>'}).join("")+'</div></div></div>'}).join("")+'<div class="bar" id="bar"></div></div>'+
+  '<div class="ctl"><button class="glass rnd" id="prv" aria-label="‹">‹</button><span id="cn"></span><button class="glass rnd" id="nxt" aria-label="›">›</button></div>'+
+  '<div class="row ctl2"><button class="glass chip" id="nts">'+esc(t("notes"))+'</button><button class="glass chip" id="pxb">'+esc(t("pptx"))+'</button><button class="glass chip" id="nw">'+esc(t("newb"))+'</button></div><div class="panel" id="nbox" hidden></div></div>';
+  out.innerHTML=h;var st=$("stg");st.style.setProperty("--ac",pal[0]);st.style.setProperty("--ink",pal[1]);st.style.setProperty("--pp",pal[2]);cur=0;sg(0);
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function sg(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  $("stg").className="stage l"+lvl+" S"+slides[cur].lay+(slides[cur].ph?" hp1 ":" ")+slides[cur].fx.map(function(e){return "e-"+e}).join(" ");
+  [].forEach.call(document.querySelectorAll(".sl"),function(e,j){e.className="sl L"+slides[j].lay+(j===cur?" cur":j<cur?" before":"")});
+  [].forEach.call(document.querySelectorAll(".hp"),function(e,j){e.classList.toggle("on",j===cur)});
+  $("bar").style.width=((cur+1)/slides.length*100)+"%";$("cn").textContent=(cur+1)+" / "+slides.length;$("nbox").textContent=slides[cur].card}
+async function doTask(v){
+  out.innerHTML='<div class="pop panel"><div class="answer" id="ans"></div></div>';var el=$("ans");
+  await sample("You are VoltAi, a calm explainer. Solve the task in "+L()+", step by step, so simply that anyone understands. No hard technical words (if one is needed, explain it at once with everyday words), short sentences, no markdown, number the steps, and state the result in one sentence at the end.\nTask: "+v,{cache:false,onText:function(o){el.textContent=o.text}});
+}
+async function doSum(v){
+  out.innerHTML='<div class="pop panel"><div class="answer" id="ans"></div></div>';var el=$("ans");
+  await sample("Summarize the following text in "+L()+" in simple words: first one sentence with the main idea, then 4 to 6 short points, each starting with a dash. No markdown.\nText:\n"+v,{cache:false,onText:function(o){el.textContent=o.text}});
+}
+async function doCards(v){
+  var r=await sample.json("Make 10 flashcards in "+L()+" for a student on this topic: "+v+". Short question, short clear answer.\nJSON only: {\"cards\":[{\"q\":\"...\",\"a\":\"...\"}]}",{cache:false});
+  var cs=(r&&r.cards)||[];if(!cs.length)throw {};cards=cs;
+  out.innerHTML='<div class="pop"><div class="lab" style="margin-top:18px">'+esc(t("flip"))+'</div><div class="cards">'+cs.map(function(c,i){return '<div class="kk" data-i="'+i+'"><span>'+esc(c.q)+'</span><small>'+esc(t("tap"))+'</small></div>'}).join("")+'</div></div>';
+}
+function loadPptx(){return new Promise(function(res,rej){if(window.PptxGenJS)return res();var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function exportPptx(b){
+  var old=b.textContent;b.textContent="…";
+  try{
+    await loadPptx();var p=new PptxGenJS();p.layout="LAYOUT_16x9";
+    for(var i=0;i<slides.length;i++){var s=slides[i],sl=p.addSlide(),png=s.ph?s.ph.replace(/^data:/,""):await raster(s.svg);sl.background={color:pal[2].slice(1)};
+      sl.addText(s.title,{x:.6,y:.4,w:png?5.8:8.8,h:1.1,fontSize:38,fontFace:"Impact",color:pal[0].slice(1)});
+      sl.addText(s.b.map(function(x){return{text:x,options:{bullet:true,breakLine:true}}}),{x:.6,y:1.7,w:png?5.8:8.8,h:3.4,fontSize:17,color:pal[1].slice(1),valign:"top"});
+      if(png){sl.addImage(s.ph?{data:png,x:6.7,y:1.5,w:2.9,h:2.9,sizing:{type:"cover",w:2.9,h:2.9}}:{data:png,x:6.7,y:1.5,w:2.9,h:2.9})}
+      if(s.card)sl.addNotes(s.card)}
+    var blob=await p.write({outputType:"blob"});
+    if(!dl)throw 0;await dl.save({filename:"VoltAi.pptx",data:blob});
+  }catch(e){}
+  b.textContent=old}
+
+/* Klicks im Ergebnisbereich */
+out.onclick=function(e){
+  var x=e.target,c=x.closest(".chip");
+  if(c&&c.parentNode.dataset.qi!==undefined){pick2(c);return}
+  var k=x.closest(".kk");
+  if(k){var f=k.dataset.f==="1",cd=cards[+k.dataset.i];k.dataset.f=f?"0":"1";k.firstChild.textContent=f?cd.q:cd.a;k.lastChild.textContent=f?t("tap"):"";return}
+  if(x.closest("#mk")){
+    var ans=[].map.call(out.querySelectorAll("[data-qi]"),function(r){var o=r.querySelector(".on");return o?qs[r.dataset.qi].q+": "+o.textContent:""}).filter(Boolean).join("; ");
+    var w=$("wish").value.trim();run(function(){return makePres(ans,w)});return}
+  if(x.closest("#prv"))sg(cur-1);else if(x.closest("#nxt"))sg(cur+1);
+  else if(x.closest("#nts"))$("nbox").hidden=!$("nbox").hidden;
+  else if(x.closest("#pxb"))exportPptx($("pxb"));
+  else if(x.closest("#nw")){out.innerHTML="";window.scrollTo({top:0,behavior:"smooth"})}
+  else if(x.closest("#rt")&&job)run(job)}
+function pick2(c){[].forEach.call(c.parentNode.children,function(y){y.classList.toggle("on",y===c)})}
+var tx=0;
+out.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+out.addEventListener("touchend",function(e){if(!e.target.closest("#stg"))return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)sg(cur+(d<0?1:-1))},{passive:true});
+document.addEventListener("keydown",function(e){if(!$("stg"))return;if(e.key==="ArrowRight")sg(cur+1);if(e.key==="ArrowLeft")sg(cur-1)});
+
+go.onclick=function(){
+  var v=inp.value.trim();if(!v){inp.focus();return}
+  run(function(){return [askQ,doTask,doSum,doCards][tool](v)})};
+})();
+</script>
+</body>
+</html>
