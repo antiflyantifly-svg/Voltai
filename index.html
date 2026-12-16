@@ -173,7 +173,7 @@ function key(){try{return localStorage.getItem("vk")||window.__vk||""}catch(e){r
 function err(c){var e=new Error(c);e.code=c;return e}
 function b64(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(String(f.result).split(",")[1])};f.readAsDataURL(b)})}
 function mname(){try{return localStorage.getItem("vm")||window.__vm||""}catch(e){return window.__vm||""}}
-async function F(u,opt){try{return await fetch(u,opt)}catch(e){throw err("network")}}
+async function F(u,opt){try{return await fetch(u,opt)}catch(e){var x=err("network");x.detail=String((e&&e.message)||e);throw x}}
 function durl(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result)};f.readAsDataURL(b)})}
 async function gw(p,o,st,k){
   var c=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)c.push({type:"image_url",image_url:{url:await durl(o.images[i])}});
@@ -262,7 +262,8 @@ var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forE
 
 /* Ausführen mit Wiederholung bei „zu viele Anfragen“ */
 function load(m){out.innerHTML='<div class="pop panel"><span class="load"></span>'+esc(m)+'</div>'}
-function fail(e){var c=e&&e.code,m=c==="not_granted"?(window.__SA?t("nokey"):t("denied")):t("err");if(c==="not_granted"&&window.__SA)$("cfg").hidden=false;if(c==="forbidden"){m=t("nofree");$("cfg").hidden=false}if(c==="network")m=t("net");
+function key0(){try{return localStorage.getItem("vk")||""}catch(x){return ""}}
+function fail(e){var c=e&&e.code,m=c==="not_granted"?(window.__SA?t("nokey"):t("denied")):t("err");if(c==="not_granted"&&window.__SA)$("cfg").hidden=false;if(c==="forbidden"){m=t("nofree");$("cfg").hidden=false}if(c==="network")m=t("net")+" ["+(e.detail||"?")+" | Key: "+(key0().slice(0,4))+"… Länge "+key0().length+"]";
   out.innerHTML='<div class="pop panel">'+esc(m)+(c==="not_granted"?"":' <button class="glass chip" id="rt" style="margin-left:8px">'+esc(t("retry"))+'</button>')+'</div>'}
 async function retry(j){
   for(var k=0;;k++){
